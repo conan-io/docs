@@ -974,6 +974,10 @@ This is a special case because the consumer conanfile might not declare a ``name
     &:compiler.version=4.9
     &:compiler.libcxx=libstdc++11
 
+
+Note that patterns for packages without user/channel, like ``*@``, do not match an unnamed consumer (a ``conanfile.txt``, a ``conanfile.py``
+without ``name`` or a ``test_package``), as it is not a package reference. Use the ``&`` pattern to select the consumer explicitly.
+
 Partial matches are also supported, so you can define a pattern like ``zlib*`` to match all the zlib like libraries,
 so it will match everything starting with zlib, like ``zlib``, ``zlibng``, ``zlib/1.2.8@user/channel``, etc.
 
