@@ -10,6 +10,46 @@ Videos
     be outdated. Always use the documentation and reference as the source of truth, not the
     videos.
 
+.. _cppcon2026_workspaces:
+
+CppCon 2026
+-----------
+
+`"Component Based or Monolithic Development for Large C and C++ Projects: Why Not Both?"` - Diego Rodriguez-Losada
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+    Developers of large C and C++ projects have to choose between two main development paradigms:
+    component based development and monolith based development, each one with its own advantages
+    and disadvantages.
+
+    In component based development, projects can be split in multiple repositories that allow to
+    decouple development and releasing, which suits well for many organizations that split the work
+    in different teams with different development speeds. But this approach requires efficient
+    dependency management, complicates working simultaneously in multiple components and it adds
+    extra challenges to implement Continuous Integration at scale.
+
+    On the other hand, in monolithic/monorepo based development, the build system tool manages the
+    whole project efficiently, simplifying some development and integration flows. But it can be
+    resource-intensive on the CI side and it also pushes the whole organization to move at the same
+    speed, often with little or almost no versioning: the “live at head” paradigm.
+
+    It is said that by Conway's law, organizations are forced in practice to choose between them.
+    But what if modern C and C++ tooling allowed us to have the best of both worlds?
+
+    This talk will present the novel Conan2 “Workspaces”, a monolithic view of multiple independent
+    components that can be dynamically added and removed from the monolithic build, and how
+    leveraging CMake FetchContent, such a single monolithic build can be implemented.
+
+    Also, for the cases where not only CMake is involved, a quick overview of the orchestration of
+    workspace incremental builds for heterogeneous build systems and CI at scale will also be
+    introduced.
+
+    The talk will describe the basics, tools, design and architecture of the solutions, and it will
+    also show full working demonstrations for them. See the :ref:`workspaces tutorial<tutorial_workspaces>`
+    for the documentation of this feature.
+
+.. youtube:: pRqxQjO5wVU
+
 .. _using_stdcpp2026_cuda:
 
 Using std::cpp 2026
