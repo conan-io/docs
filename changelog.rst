@@ -3,6 +3,58 @@ Changelog
 
 This page lists the changes made to Conan in each version, with links to each pull request for more details.
 
+2.35.0 (30-Nov-2026)
+--------------------
+
+- Feature: New ``self.requires("name/version", git="<org/repo_name>")`` for open source projects to resolve directly against the Github repo, without using a server. `#20231 <https://github.com/conan-io/conan/pull/20231>`_ . Docs `here <https://github.com/conan-io/docs/pull/4588>`__
+- Feature: Add the ``core.cache:root_database_folder`` conf to store the cache database separately from package files. `#20452 <https://github.com/conan-io/conan/pull/20452>`_ . Docs `here <https://github.com/conan-io/docs/pull/4586>`__
+- Feature: Reduce cache database loads when resolving version ranges. `#20458 <https://github.com/conan-io/conan/pull/20458>`_
+- Feature: Optimize the ``subgraph()`` computation and the CycloneDX SBOM generation. `#20459 <https://github.com/conan-io/conan/pull/20459>`_
+- Feature: Support iOS 26.7 and 27.1, and version 27.2 of macOS, iOS, watchOS, tvOS and visionOS. `#20536 <https://github.com/conan-io/conan/pull/20536>`_
+- Feature: Validate the Xcode integrations with the JSON project format (`.xcproj`) introduced in Xcode 27.2. `#20536 <https://github.com/conan-io/conan/pull/20536>`_
+- Feature: Support GCC 13.5 and intel-cc 2026.2 in ``settings.yml``. `#20537 <https://github.com/conan-io/conan/pull/20537>`_
+- Feature: Cache the compiled Jinja2 templates of most generators for a faster ``generate()``. `#20538 <https://github.com/conan-io/conan/pull/20538>`_
+- Feature: Improve the look and feel of the `conan graph info --format=html` output. `#20548 <https://github.com/conan-io/conan/pull/20548>`_
+- Feature: Skip thread pool creation for downloads and uploads of a single package or with `parallel` set to 1. `#20562 <https://github.com/conan-io/conan/pull/20562>`_
+- Fix: Reduce the dependency graph resolution time for large graphs. `#20453 <https://github.com/conan-io/conan/pull/20453>`_
+- Fix: Reduce memory usage when computing large dependency graphs. `#20461 <https://github.com/conan-io/conan/pull/20461>`_
+- Fix: Avoid `deduce_full_cpp_info` stripping dotted parts of library names like `libwx_gtk3u_stc-3.3.so`. `#20466 <https://github.com/conan-io/conan/pull/20466>`_
+- Fix: Avoid Meson 1.10 rejecting the ``C:/`` prefix when cross-building from Windows to POSIX hosts like Android. `#20471 <https://github.com/conan-io/conan/pull/20471>`_
+- Fix: `fix_apple_shared_install_name` no longer rewrites an executable's reference to `libfoo.dylib` to `libfoort.dylib` when one library name is a prefix of another. `#20474 <https://github.com/conan-io/conan/pull/20474>`_
+- Fix: Avoid ``EnvVars.apply()`` possible concurrency issues over ``os.environ`` definition. `#20486 <https://github.com/conan-io/conan/pull/20486>`_
+- Fix: Increase the sqlite3 database lock timeout from 20 to 180 seconds to tolerate slow filesystems. `#20487 <https://github.com/conan-io/conan/pull/20487>`_
+- Fix: nodes with `visible=false` were duplicated in the SBOM `#20490 <https://github.com/conan-io/conan/pull/20490>`_
+- Fix: Avoid the "do not use a Conan option value directly" warning in `MesonToolchain` for `fPIC` options. `#20497 <https://github.com/conan-io/conan/pull/20497>`_
+- Fix: Reduce graph memory usage by creating ``ConanFile`` layouts and ``cpp_info`` objects on first access. `#20499 <https://github.com/conan-io/conan/pull/20499>`_
+- Fix: Show the `conan config install-pkg` commands to run when lockfile `config_requires` are missing or mismatched. `#20501 <https://github.com/conan-io/conan/pull/20501>`_
+- Fix: Allow ``auth_remote_plugin()`` to return ``None`` to signal no credentials and fall back to the next auth method. `#20508 <https://github.com/conan-io/conan/pull/20508>`_
+- Fix: Stop classifying license texts that contain "with" as SPDX expressions in CycloneDX SBOMs. `#20510 <https://github.com/conan-io/conan/pull/20510>`_
+- Fix: Take exact ``=`` conditions into account when intersecting version ranges. `#20518 <https://github.com/conan-io/conan/pull/20518>`_
+- Fix: List the packages that use deprecated Conan 1.X `cpp_info`, `user_info` and `env_info` features in the error. `#20519 <https://github.com/conan-io/conan/pull/20519>`_
+- Fix: Make ``*@:build_type=xxx`` patterns not match unnamed consumers like ``conanfile.txt`` or ``test_package``. `#20530 <https://github.com/conan-io/conan/pull/20530>`_ . Docs `here <https://github.com/conan-io/docs/pull/4591>`__
+- Fix: Change the warning of empty package to a regular message, as there could be valid empty packages. `#20544 <https://github.com/conan-io/conan/pull/20544>`_
+- Fix: Warn when ``core:allow_uppercase_pkg_names`` is used, as it has been deprecated since Conan 2.0. `#20549 <https://github.com/conan-io/conan/pull/20549>`_
+- Fix: Remove ``conan_server`` support for mixed cased packages in case-insensitive file systems. `#20549 <https://github.com/conan-io/conan/pull/20549>`_
+- Fix: Allow ``conan lock merge`` to merge entries with and without recipe revisions, keeping the one with revision. `#20557 <https://github.com/conan-io/conan/pull/20557>`_ . Docs `here <https://github.com/conan-io/docs/pull/4590>`__
+- Fix: Packages installed from ``build_system_requirements()`` are now recorded under a separate ``"build_install"`` key instead of being mixed into ``"install"``, which only happened when the package was built from source `#20566 <https://github.com/conan-io/conan/pull/20566>`_
+- Bugfix: Fix `conan cache restore` failing over existing read-only files and leaving leftovers in the cache. `#20270 <https://github.com/conan-io/conan/pull/20270>`_
+- Bugfix: Define ``ANDROID_ABI`` as a CMake cache variable in ``CMakeToolchain`` so Qt Creator can run Android projects. `#20421 <https://github.com/conan-io/conan/pull/20421>`_
+- Bugfix: Fix ``headers`` and ``libs`` trait propagation in diamond graphs with ``header-library`` dependencies. `#20449 <https://github.com/conan-io/conan/pull/20449>`_
+- Bugfix: Avoid race conditions in concurrent HTTP requests when ``core.net.http:clean_system_proxy`` is defined. `#20472 <https://github.com/conan-io/conan/pull/20472>`_ . Docs `here <https://github.com/conan-io/docs/pull/4589>`__
+- Bugfix: Make `MesonToolchain` write `b_staticpic = false` for `fPIC=False` instead of using Meson's PIC default. `#20497 <https://github.com/conan-io/conan/pull/20497>`_
+- Bugfix: Fix parsing of profile ``[tool_requires]`` with version ranges that use ``include_prerelease``. `#20504 <https://github.com/conan-io/conan/pull/20504>`_
+- Bugfix: Solve false warning when ``cpp_info.components["mycomp"].type`` is defined and it doesn't match the package type. `#20506 <https://github.com/conan-io/conan/pull/20506>`_
+- Bugfix: Fix caret version ranges with all-zero components like ``[^0.0]`` failing with ``tuple index out of range``. `#20516 <https://github.com/conan-io/conan/pull/20516>`_
+- Bugfix: Stop ``compatibility`` fallbacks from selecting binaries built with different ``package_id_abi_options`` values. `#20539 <https://github.com/conan-io/conan/pull/20539>`_
+- Bugfix: Fix important options like ``pkg*:shared!=False`` leaking their qualifier into the consumer ``package_id``. `#20539 <https://github.com/conan-io/conan/pull/20539>`_
+- Bugfix: Fix the ``bazel_exe`` and ``bazel_lib`` templates of :command:`conan new` failing to build on macOS with Xcode 27.2. `#20541 <https://github.com/conan-io/conan/pull/20541>`_
+- Bugfix: Reject uppercase package names declared in ``conanws.yml`` or ``conanws.py`` workspace files. `#20554 <https://github.com/conan-io/conan/pull/20554>`_
+- Bugfix: Fix tilde version ranges with build metadata like ``[~1.2.3+b1]`` not matching their own lower bound. `#20555 <https://github.com/conan-io/conan/pull/20555>`_
+- Bugfix: Fix tilde range intersection treating ``[~1.2]`` and ``[~1.3]`` as overlapping in ``[replace_requires]``. `#20555 <https://github.com/conan-io/conan/pull/20555>`_
+- Bugfix: Fix a `KeyError` in `conan workspace create --pkg` when a workspace dependency has to be built. `#20556 <https://github.com/conan-io/conan/pull/20556>`_
+- Bugfix: Fix the intersection of version ranges that include pre-releases. `#20559 <https://github.com/conan-io/conan/pull/20559>`_
+- Bugfix: Add ``emcc`` to ``build_type_flags()`` so Emscripten builds get the optimization flags of their ``build_type``. `#20561 <https://github.com/conan-io/conan/pull/20561>`_
+
 2.34.0 (28-Oct-2026)
 --------------------
 
