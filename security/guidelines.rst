@@ -22,6 +22,10 @@ This is an incomplete and preliminary, not exhaustive security related recommend
   The :ref:`local-recipes-index feature<devops_local_recipes_index>` was designed to help in this process.
 - To avoid being disrupted by internet outages and possible tampering of tarballs downloaded from the internet, the
   :ref:`Backup sources<conan_backup_sources>` feature can be used.
+- Be aware that recipes can obtain other recipes directly from GitHub repositories, instead of from Conan remotes,
+  with the experimental ``git`` argument of the requirements. This feature is intended for open source projects, and it is
+  discouraged in production: there is no control over the origin of those recipes, and they are not immutable.
+  See :ref:`Requirements from Git repositories<devops_git_requires>`.
 
 
 .. _security_archive_extraction:

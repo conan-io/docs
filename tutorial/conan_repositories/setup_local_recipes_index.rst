@@ -75,6 +75,11 @@ At this point, you could push this repository to your GitHub account and share i
 community. Users then simply need to clone the GitHub repository and add the cloned folder
 as a local repository themselves.
 
+If, instead, you are the maintainer of an open source library in a public GitHub repository, there is also
+an **experimental** option that doesn't require any additional repository: adding the ``conanfile.py`` recipe
+to the root of the library repository, and letting the users depend on it directly with the ``git`` argument of their
+requirements. Check the :ref:`devops_git_requires` section.
+
 .. note::
 
     Please be aware that, as we commented earlier, this feature is specifically tailored
@@ -87,4 +92,5 @@ as a local repository themselves.
 .. seealso::
 
     - :ref:`DevOps guide <devops>`
+    - :ref:`Requirements from Git repositories (experimental) <devops_git_requires>`
     - `Introducing the Local-Recipes-Index Post <https://blog.conan.io/2024/04/23/Introducing-local-recipes-index-remote.html>`_

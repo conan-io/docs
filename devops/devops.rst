@@ -16,6 +16,7 @@ If you plan to use Conan in production in your project, team, or organization, t
 
    using_conancenter
    devops_local_recipes_index
+   git_requires
    backup_sources/sources_backup
    metadata
    versioning/versioning

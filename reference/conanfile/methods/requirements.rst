@@ -296,6 +296,48 @@ And that will force the download of the binary for ``mydep/0.1`` when the binary
 
 
 
+.. _reference_conanfile_methods_requirements_git:
+
+git
+~~~
+
+.. versionadded:: 2.35
+
+.. include:: ../../../common/experimental_warning.inc
+
+This trait defines a public GitHub repository from which the recipe of the requirement can be obtained, instead of
+looking for it in the Conan remotes. Conan clones the repository, exports the ``conanfile.py`` at its root to the local cache using
+the Git commit as the recipe revision, and then continues computing the dependency graph as if the recipe had come from a remote.
+
+The ``git`` trait is only a **hint**, the requirement ``name/version`` keeps its priority. The repository is used only when the
+recipe is not already available in the local cache, whatever the origin of the recipe in the cache is. If the requirement can be
+resolved from the local cache, the ``git`` trait is ignored, and the Conan remotes are not used to look for the recipe before
+the repository. Changing the ``git`` value of a requirement whose recipe is already in the local cache has no effect until
+the recipe is refreshed with ``--update`` or removed from the cache.
+
+The value is a string with the format ``"<organization or user>/<repository>[@<ref>]"``, where the optional ``ref`` is a
+branch, a tag or a commit. Without a ``ref``, the default branch of the repository is used:
+
+.. code-block:: python
+
+    def requirements(self):
+        # Latest commit of the default branch of https://github.com/myuser/mylib.git
+        self.requires("mylib/1.0", git="myuser/mylib")
+        # A branch, a tag or a commit can be defined after the "@"
+        self.requires("otherlib/2.1", git="myuser/otherlib@v2.1")
+
+The ``git`` trait can also be used in ``self.tool_requires()`` and ``self.test_requires()``, but it is not available
+in the attribute form (``requires = ...``), in ``conanfile.txt`` files or in the ``--requires`` command line argument.
+The editable packages take precedence over it, and so do a ``[replace_requires]`` of the profiles that replaces
+the requirement with a different package, and the ``[platform_requires]``. Version ranges are the exception to the "hint" behavior,
+see the :ref:`design section<devops_git_requires_design>` for the details.
+
+This is an **experimental** trait, intended for the open source community. Its use in production by companies
+and organizations is discouraged: it cannot store binaries, the recipes are not immutable, and the origin of the
+requirement is hardcoded in the recipe. Please read the :ref:`Requirements from Git repositories<devops_git_requires>`
+section for the complete explanation of the syntax, the revisions and lockfiles behavior, and the limitations.
+
+
 .. _reference_conanfile_package_type_trait_inferring:
 
 package_type trait inferring
