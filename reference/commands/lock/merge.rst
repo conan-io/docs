@@ -57,6 +57,7 @@ Similar to the ``conan lock add`` command, the ``conan lock merge``:
 - It is a basic processing of the json files, aggregating them.
 - It doesn't guarantee that the lockfile will be complete, might require ``--lockfile-partial`` if not
 - Recipe revisions, if defined, must contain the timestamp to be sorted correctly.
+- If the same reference is defined with and without recipe revision in the merged lockfiles, the one with the recipe revision is kept, independently of the order of the lockfiles. Different recipe revisions of the same reference are all kept.
 
 
 .. warning::
