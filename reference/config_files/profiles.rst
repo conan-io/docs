@@ -498,6 +498,10 @@ When composing multiple profiles (e.g., ``-pr=base -pr=override``), it is possib
 
    ``[replace_requires]`` does **not** apply to requires that are explicitly specified via command-line arguments (e.g., ``conan install --requires=dep/1.0`` or ``conan create``). CLI-specified requirements have higher priority and are never replaced. Transitive dependencies of CLI-specified requires can still be replaced.
 
+.. note::
+
+   If a requirement uses the experimental :ref:`git trait<reference_conanfile_methods_requirements_git>`, the ``[replace_requires]`` takes precedence when the replacement changes the package name, version, user or channel, and the ``git`` trait is ignored. A replacement that only adds a recipe revision to the same requirement, like ``mylib/1.0: mylib/1.0#<commit>``, is compatible with the ``git`` trait, and that revision is the Git commit that is cloned. See :ref:`devops_git_requires_precedence`.
+
 .. _reference_config_files_profiles_replace_tool_requires:
 
 [replace_tool_requires]

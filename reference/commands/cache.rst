@@ -149,6 +149,10 @@ that Conan generates in its execution. It will do so for every matching referenc
 or the contents of the pkglist file if the ``--list`` option is used.
 It's possible to limit the cleaning to certain kinds of folders with different flags.
 
+The temporary folders include the clones of the Git repositories that Conan creates for the requirements using the
+experimental :ref:`git trait<reference_conanfile_methods_requirements_git>`. The recipes that were already exported
+from those repositories to the local cache are not removed by the ``--temp`` flag.
+
 
 **Examples**:
 

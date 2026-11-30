@@ -250,7 +250,16 @@ pre-releases <resolve_prereleases_summary>`, :ref:`platform_requires
 the implementation of modern DevOps practices, such as package immutability, full
 relocatability and package promotions.
 
+.. note::
+
+    There is a different **experimental** feature that does put the origin of the recipes in the
+    requirements: the ``git`` argument of the requirements, that obtains the recipe of a dependency directly
+    from a public GitHub repository. It is intended for open source projects, as a way to make a library available
+    without any server or repository, and for the reasons explained above it is discouraged in production
+    environments of organizations. See :ref:`devops_git_requires`.
+
 .. seealso::
 
     - :ref:`Using Local-Recipes-Index repositories to share your libraries <setup_local_recipes_index>`
+    - :ref:`Requirements from Git repositories (experimental) <devops_git_requires>`
     - `Introducing the Local-Recipes-Index Post <https://blog.conan.io/2024/04/23/Introducing-local-recipes-index-remote.html>`_

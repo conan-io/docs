@@ -171,6 +171,8 @@ It is possible to further modify individual traits of ``tool_requires()`` and ``
 
 The ``test_requires()`` allows the ``force=True`` trait in case there are transitive test requirements with conflicting versions, and likewise ``tool_requires()`` support the ``override=True`` trait, for overriding possible transitive dependencies of the direct tool requirements.
 
+Both ``tool_requires()`` and ``test_requires()`` also accept the experimental :ref:`git trait<reference_conanfile_methods_requirements_git>`, to obtain the recipe of the requirement from a public GitHub repository instead of from a Conan remote. It is intended for the open source community and discouraged in production, see :ref:`devops_git_requires`.
+
 .. note::
 
     **Best practices**
@@ -184,3 +186,4 @@ The ``test_requires()`` allows the ``force=True`` trait in case there are transi
     - Follow the :ref:`tutorial about consuming Conan packages as tools<consuming_packages_tool_requires>`.
     - Read the :ref:`tutorial about creating tool_requires packages<tutorial_other_tool_requires_packages>`.
     - :ref:`examples_graph_tool_requires_protobuf`
+    - :ref:`Requirements from Git repositories (experimental)<devops_git_requires>`
