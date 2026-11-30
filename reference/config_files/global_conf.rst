@@ -524,6 +524,29 @@ This folder will be the heaviest Conan storage folder, as it stores the binary p
 
 **Default value:** ``<CONAN_HOME>/p``
 
+core.cache:root_database_folder
++++++++++++++++++++++++++++++++
+
+.. include:: ../../common/experimental_warning.inc
+
+Absolute path to a root folder where Conan stores the cache database, separately from the packages.
+Placing it on a faster or less busy disk, such as a ``tmpfs`` in CI, can help reduce database timeouts
+when many concurrent jobs share the same disk. Each cache gets its own subfolder, named after a hash of
+its storage path.
+
+.. code-block:: text
+    :caption: *global.conf*
+
+    core.cache:root_database_folder = /dev/shm/conan_db
+
+**Default value:** Not defined.
+
+.. important::
+
+   Use it only in new caches, as existing databases are not migrated. If the database is lost, for
+   example after a reboot when using ``tmpfs``, Conan starts with an empty one and no longer finds the
+   packages in the storage folder.
+
 core.download:download_cache
 ++++++++++++++++++++++++++++
 
