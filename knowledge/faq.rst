@@ -142,6 +142,8 @@ This error can happen, if there are no or false authentication credentials in th
     http.client.HTTPConnection.debuglevel = 1
     
 One source of error can be the ``.netrc`` file, which is `honored by the requests library <https://requests.readthedocs.io/en/latest/user/quickstart/#custom-headers>`_.
+Note that the ``.netrc`` file is ignored if the ``core.net.http:clean_system_proxy`` conf is defined
+(see :ref:`proxies configuration<reference_config_files_global_conf_proxies>`).
 
 .. _faq_different_revisions:
 

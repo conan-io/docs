@@ -434,6 +434,8 @@ certificate (and the key) using the following configuration variables:
     creating a combined CA bundle.
 
 
+.. _reference_config_files_global_conf_proxies:
+
 Proxies
 +++++++
 
@@ -459,8 +461,25 @@ The ``core.net:no_proxy_match`` is a list of URL patterns, like:
 for URLs to be excluded from the ``proxies`` configuration. That means that all URLs that are referenced that matches any
 of those patterns will not receive the ``proxies`` definition. Note the ``*`` in the pattern is necessary for the match.
 
-If ``core.net.http:clean_system_proxy`` is ``True``, then the environment variables ``"http_proxy", "https_proxy", "ftp_proxy", "all_proxy", "no_proxy"``,
-will be temporary removed from the environment, so they are not taken into account when resolving proxies.
+If ``core.net.http:clean_system_proxy`` is ``True``, the proxy environment variables (like ``http_proxy``,
+``https_proxy``, ``ftp_proxy``, ``all_proxy`` and ``no_proxy``) are ignored by the Conan HTTP requests, so they are
+not taken into account when resolving proxies. Only the ``core.net.http:proxies`` and ``core.net.http:no_proxy_match``
+confs apply.
+
+From Conan 2.35, when ``core.net.http:clean_system_proxy`` is defined, Conan doesn't modify the process environment to achieve this: 
+the variables remain defined for the rest of the process (recipes, other Python code using the Conan Python API, etc.), and it is 
+safe to use together with parallel downloads. In previous versions, the variables were temporarily removed from the environment 
+during every request.
+
+.. note::
+
+    When ``core.net.http:clean_system_proxy`` is defined,  the system environment is ignored in the Conan HTTP requests, 
+    so take into account that:
+
+    - The ``.netrc`` file is not used for authentication. Conan emits a warning if it finds one
+      (``~/.netrc``, ``~/_netrc`` or the file defined by the ``NETRC`` environment variable).
+    - The ``REQUESTS_CA_BUNDLE`` environment variable is still honored, unless ``core.net.http:cacert_path``
+      is defined, which has priority.
 
 
 MSYS2 subsystem environments
