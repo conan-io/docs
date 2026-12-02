@@ -12,7 +12,7 @@
 - Reproducible dependencies: every change to a recipe or binary gets a new revision, and lockfiles pin the versions and recipe revisions of all dependencies so new releases do not change what gets resolved. Package promotion moves tested packages between repositories.
 - Supply chain security: `conan audit` scans dependencies for known CVEs, Conan generates CycloneDX SBOMs, and a plugin signs and verifies packages.
 - Organization-specific needs: recipes are Python code, and custom commands, hooks, plugins, deployers and a Python API extend Conan.
-- Stability: documented features do not break within Conan 2.x, so what you know about Conan 2 stays valid. Features labeled experimental or incubating are the exception and can change between minor versions.
+- Stability: documented features do not break within Conan 2.x, so what you know about Conan 2 stays valid. Features marked experimental are released and ready to use, so do not avoid them when they fit the task. Their interface can still be refined based on feedback.
 
 **Quick start**
 
@@ -42,7 +42,7 @@ cmake --build --preset conan-release
 
 - The latest version is Conan @LATEST_CONAN_VERSION@. Conan 2 is the current major version. Conan 1.x is legacy and should not be used for new projects.
 - These pages document the latest version. Check the installed one with `conan --version`, and update it (for example with `pip install -U conan`) when a feature needs a newer version.
-- Use Conan 2 syntax only: `from conan import ConanFile` and the `CMakeDeps`/`CMakeToolchain` generators. `from conans import ...`, the `cmake` and `cmake_find_package` generators and `conanbuildinfo.cmake` belong to Conan 1 and do not exist in Conan 2.
+- Use Conan 2 syntax and commands only: `from conan import ConanFile`, the `CMakeDeps`/`CMakeToolchain` generators, `--output-folder` and `conan graph info`. `from conans import ...`, the `cmake` and `cmake_find_package` generators, `conanbuildinfo.cmake`, `--install-folder` and `conan info` belong to Conan 1 and do not exist in Conan 2. Conan 2 silently ignores an `[imports]` section in `conanfile.txt`. To copy files from dependencies, use a deployer such as `--deployer=runtime_deploy`.
 - Conan is NOT a build system. It installs dependencies and generates files (toolchains, CMake presets, dependency config files) for the build system the project already uses.
 - Before writing a requirement, check which versions exist with `conan list "zlib/*" -r=conancenter` instead of guessing a version.
 - `conan profile detect` gives a starting point, and its result can change between Conan versions. Define explicit profiles for reproducible builds.
@@ -67,7 +67,7 @@ cmake --build --preset conan-release
 - [Binary compatibility](https://docs.conan.io/2/reference/binary_model/custom_compatibility.html.md): Reuse binaries across compatible configurations, for example falling back to other `compiler.cppstd` values, customizable with the compatibility plugin
 - [Hosting your own ConanCenter binaries](https://docs.conan.io/2/devops/conancenter/hosting_binaries.html.md): Build ConanCenter recipes in your own CI and own the full supply chain
 - [System package managers](https://docs.conan.io/2/reference/tools/system/package_manager.html.md): Install system packages from recipes with apt, yum, dnf, pacman, zypper, apk, brew, chocolatey and others
-- [Workspaces](https://docs.conan.io/2/tutorial/developing_packages/workspaces.html.md): Develop several editable packages together, built one by one or as a single super-build (incubating)
+- [Workspaces](https://docs.conan.io/2/tutorial/developing_packages/workspaces.html.md): Develop several editable packages together, built one by one or as a single super-build
 - [Sources backup](https://docs.conan.io/2/devops/backup_sources/sources_backup.html.md): Keep copies of third-party source downloads so builds from source keep working if upstream URLs disappear
 - [Vendoring](https://docs.conan.io/2/devops/vendoring.html.md): Packages that fully hide their dependencies from their consumers
 
@@ -132,14 +132,14 @@ cmake --build --preset conan-release
 - [Recipe tools](https://docs.conan.io/2/reference/tools.html.md): Built-in helpers (conan.tools.cmake, conan.tools.meson, conan.tools.microsoft, etc.)
 - [CMakeToolchain](https://docs.conan.io/2/reference/tools/cmake/cmaketoolchain.html.md): Generates `conan_toolchain.cmake` and CMake presets from the Conan configuration
 - [CMakeDeps](https://docs.conan.io/2/reference/tools/cmake/cmakedeps.html.md): Generates the CMake config files so `find_package()` finds the dependencies
-- [CMakeConfigDeps](https://docs.conan.io/2/reference/tools/cmake/cmakeconfigdeps.html.md): New generator designed to replace CMakeDeps (since Conan 2.25)
+- [CMakeConfigDeps](https://docs.conan.io/2/reference/tools/cmake/cmakeconfigdeps.html.md): New generator designed to replace CMakeDeps (since Conan 2.25). CMakeDeps remains the default, and `-c tools.cmake.cmakedeps:new=will_break_next` tries CMakeConfigDeps in all recipes without editing them
 - [conan.tools.build](https://docs.conan.io/2/reference/tools/build.html.md): `check_min_cppstd`, `cross_building`, `can_run`, `build_jobs`, etc.
 - [conan.tools.files basic operations](https://docs.conan.io/2/reference/tools/files/basic.html.md): `copy`, `save`, `load`, `replace_in_file`, `rmdir`, etc.
 - [conan.tools.files downloads](https://docs.conan.io/2/reference/tools/files/downloads.html.md): `get` (download and unzip sources), `download`, `ftp_download`
 - [Binary model](https://docs.conan.io/2/reference/binary_model.html.md): How Conan computes package_id and binary compatibility
 - [Extensions](https://docs.conan.io/2/reference/extensions.html.md): Custom commands, hooks, plugins, deployers, profile plugins
 - [Environment variables](https://docs.conan.io/2/reference/environment.html.md): Conan environment variables reference
-- [Runners](https://docs.conan.io/2/reference/runners.html.md): Run Conan builds inside Docker containers defined in the profile
+- [Runners](https://docs.conan.io/2/reference/runners.html.md): Run Conan builds inside Docker containers defined in the profile. Requires `pip install conan[runners]`
 - [Workspace files](https://docs.conan.io/2/reference/workspace.html.md): Workspace configuration file reference
 - [conan_server](https://docs.conan.io/2/reference/conan_server.html.md): Self-hosted Conan package server
 
@@ -158,7 +158,7 @@ cmake --build --preset conan-release
 ## Optional
 
 - [Examples](https://docs.conan.io/2/examples.html.md): Hands-on examples for specific features (cross-building, graph, dev flow, extensions)
-- [Knowledge base](https://docs.conan.io/2/knowledge.html.md): FAQ, cheat sheet, core guidelines, videos, community resources
+- [Knowledge base](https://docs.conan.io/2/knowledge.html.md): Cheat sheet, core guidelines, videos, community resources
 - [Changelog](https://docs.conan.io/2/changelog.html.md): Full release history
 - [Incubating features](https://docs.conan.io/2/incubating.html.md): Experimental and preview features
 - [Full documentation as single file](https://docs.conan.io/2/llms-full.txt): All pages concatenated into one file (over 2 MB), intended for offline indexing or RAG. Use the section links above for targeted lookups
