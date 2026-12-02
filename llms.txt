@@ -160,5 +160,4 @@ cmake --build --preset conan-release
 - [Examples](https://docs.conan.io/2/examples.html.md): Hands-on examples for specific features (cross-building, graph, dev flow, extensions)
 - [Knowledge base](https://docs.conan.io/2/knowledge.html.md): Cheat sheet, core guidelines, videos, community resources
 - [Changelog](https://docs.conan.io/2/changelog.html.md): Full release history
-- [Incubating features](https://docs.conan.io/2/incubating.html.md): Experimental and preview features
 - [Full documentation as single file](https://docs.conan.io/2/llms-full.txt): All pages concatenated into one file (over 2 MB), intended for offline indexing or RAG. Use the section links above for targeted lookups
