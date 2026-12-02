@@ -46,7 +46,7 @@ cmake --build --preset conan-release
 - Conan is NOT a build system. It installs dependencies and generates files (toolchains, CMake presets, dependency config files) for the build system the project already uses.
 - Before writing a requirement, check which versions exist with `conan list "zlib/*" -r=conancenter` instead of guessing a version.
 - `conan profile detect` gives a starting point, and its result can change between Conan versions. Define explicit profiles for reproducible builds.
-- When a binary is missing for the current configuration, `--build=missing` builds it from source. `conan graph explain`, run with the same profiles, settings and options as the failed command, shows which setting, option or dependency differs from the available binaries.
+- When a binary is missing for the current configuration, `conan graph explain`, run with the same profiles, settings and options as the failed command, shows which setting, option or dependency differs from the available binaries.
 - Create new packages from a template with `conan new` (`cmake_lib`, `cmake_exe`, `meson_lib`, `msbuild_lib`, `bazel_lib`, `autotools_lib`, `header_lib`, etc.). `conan create .` then builds the package and runs its `test_package`.
 - For automation, use `--format=json` and parse the JSON. Terminal output is not a stable interface.
 - For production, keep your own copy of the packages you use on your own server instead of depending on ConanCenter directly.
