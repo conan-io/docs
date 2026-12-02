@@ -45,11 +45,9 @@ cmake --build --preset conan-release
 - Use Conan 2 syntax only: `from conan import ConanFile`, `CMakeDeps`/`CMakeToolchain`, `--output-folder`, `conan graph info`. These Conan 1 constructs do not exist in Conan 2: `from conans import`, the `cmake` and `cmake_find_package` generators, `conanbuildinfo.cmake`, `--install-folder`, `conan info`. Conan 2 silently ignores `[imports]` in `conanfile.txt`. Copy files from dependencies with a deployer (`--deployer=runtime_deploy`).
 - Conan is NOT a build system. It installs dependencies and generates toolchains, presets and config files for the project's build system.
 - Check which versions exist before writing a requirement: `conan list "zlib/*" -r=conancenter`.
-- `conan profile detect` output can change between Conan versions. Use explicit profiles for reproducible builds.
 - Missing binary: run `conan graph explain` with the same profiles, settings and options as the failed command to see what differs from the available binaries.
 - New package: `conan new` with a template (`cmake_lib`, `cmake_exe`, `meson_lib`, `msbuild_lib`, `bazel_lib`, `autotools_lib`, `header_lib`, etc.), then `conan create .` to build it and run its `test_package`.
 - Automation: use `--format=json`. Terminal output is not a stable interface.
-- Production: keep your own copy of the packages you use on your own server instead of depending on ConanCenter directly.
 
 ## Getting Started
 
