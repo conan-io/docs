@@ -3,7 +3,7 @@ import shutil
 import argparse
 from pathlib import Path
 
-from common import run, latest_v1_folder, latest_v2_folder, latest_v2_version
+from common import run, conan_versions, latest_v1_folder, latest_v2_folder, latest_v2_version
 from create_redirects import create_redirects
 
 
@@ -68,7 +68,56 @@ if path_latest_v2.exists():
     with open(path_404, 'w') as file:
         file.write(contents_404)
 
+# Replace each regenerated folder instead of copying over it. Otherwise pages
+# removed or renamed in the sources keep being served with their old content.
+# The PDF is only rebuilt for some branches, so keep the published one when
+# this build didn't produce it.
+for folder in list(conan_versions) + [latest_v2_folder, "en/latest"]:
+    built_folder = os.path.join(output_folder, folder)
+    if os.path.isdir(built_folder):
+        published_folder = os.path.join(pages_folder, folder)
+        published_pdf = os.path.join(published_folder, "conan.pdf")
+        if os.path.exists(published_pdf) and not os.path.exists(os.path.join(built_folder, "conan.pdf")):
+            shutil.copy2(published_pdf, built_folder)
+        shutil.rmtree(published_folder, ignore_errors=True)
+
 run(f"cp -R {output_folder}/* {pages_folder}")
+
+# Pages moved in the 2.x docs, relative to /2/. GitHub Pages can't send HTTP
+# redirects, so the body also names the new URL for clients that don't follow
+# meta refresh.
+moved_v2_pages = {
+    "devops.html": "devops/devops.html",
+    "devops/versioning.html": "devops/versioning/versioning.html",
+    "examples/tools/autotools/autotools_toolchain/build_project_autotools_toolchain.html":
+        "examples/tools/autotools/build_project_autotools_toolchain.html",
+    "examples/tools/meson/mesontoolchain/build_simple_meson_project.html":
+        "examples/tools/meson/build_simple_meson_project.html",
+    "examples/tools/system/package_manager.html": "examples/tools/system/system_package/package_manager.html",
+    "reference/workspace_files.html": "reference/workspace.html",
+}
+redirect_html = """<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Page moved</title>
+    <link rel="canonical" href="{url}">
+    <script>location.replace("{url}" + location.hash);</script>
+    <meta http-equiv="refresh" content="0; url={url}">
+</head>
+<body>
+    <p>This page has moved to <a href="{url}">{url}</a>.</p>
+</body>
+</html>
+"""
+for old, new in moved_v2_pages.items():
+    url = f"https://docs.conan.io/{latest_v2_folder}/{new}"
+    old_path = os.path.join(pages_folder, latest_v2_folder, old)
+    if os.path.exists(old_path):  # a real page is back at that path, or /2/ wasn't rebuilt
+        continue
+    os.makedirs(os.path.dirname(old_path), exist_ok=True)
+    with open(old_path, "w", encoding="utf-8") as f:
+        f.write(redirect_html.format(url=url))
 
 # llms.txt lives in this repo (master branch), not in the release branches.
 # Copy it to the site root and the latest 2.x folder (/2/).
