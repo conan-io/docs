@@ -84,7 +84,8 @@ The ``compatibility.py`` plugin
 
 Compatibility can be defined globally via the ``compatibility.py`` plugin, in the same way that the ``compatibility()`` method does for one recipe, but for all packages globally.
 
-Check the binary compatibility :ref:`compatibility.py extension <reference_extensions_binary_compatibility>`.
+Check the binary compatibility :ref:`compatibility.py extension <reference_extensions_binary_compatibility>`
+and the :ref:`example modeling the libc version<examples_config_files_settings_libc>`.
 
 
 .. _reference_binary_model_custom_compatibility_dependencies:

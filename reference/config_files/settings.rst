@@ -317,6 +317,9 @@ The sub-setting can also be accessed from recipes:
             if self.settings.os == "Linux" and self.settings.os.distro == "CentOS":
                 tc.cache_variables["SOME_CENTOS_FLAG"] = "Some CentOS Value"
 
+See :ref:`examples_config_files_settings_libc` for a complete example modeling the libc version as a sub-setting
+of ``os=Linux``, including its binary compatibility.
+
 
 It is possible to have ``ANY`` to define nested subsettings, being the ``ANY`` the fallback for any value not matching the defined ones:
 
@@ -397,3 +400,4 @@ composition of both files, the *settings.yml* and the *settings_user.yml*.
 .. seealso::
 
     - :ref:`examples_config_files_settings_user`
+    - :ref:`examples_config_files_settings_libc`
