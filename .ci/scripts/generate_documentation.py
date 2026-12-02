@@ -149,7 +149,7 @@ with chdir(f"{sources_folder}"):
     # only for the latest 2.x version — mirrors are served under /2/ (latest alias)
     if branch == latest_v2_branch:
         md_output = f"{output_folder}/{branch_folder}_md"
-        run(f"sphinx-build -b markdown -D markdown_http_base=https://docs.conan.io/2/ -D markdown_file_suffix=.html.md -D markdown_uri_doc_suffix=.html.md -d {branch_folder}/_build/.doctrees {branch_folder}/ {md_output}")
+        run(f"sphinx-build -b markdown -D markdown_http_base=https://docs.conan.io/2 -D markdown_file_suffix=.html.md -D markdown_uri_doc_suffix=.html.md -d {branch_folder}/_build/.doctrees {branch_folder}/ {md_output}")
         copy_md_mirrors(html_dir=f"{output_folder}/{branch_folder}", md_dir=md_output)
         generate_llms_full_txt(html_dir=f"{output_folder}/{branch_folder}", md_dir=md_output)
         print(f"Markdown mirrors and llms-full.txt generated for {branch_folder}")
