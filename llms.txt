@@ -1,17 +1,19 @@
 # Conan - C and C++ Package Manager
 
-> Conan is an open source (MIT) package manager for C and C++. It downloads prebuilt binaries for any configuration (OS, architecture, compiler, runtime, build type, options) instead of rebuilding dependencies, and `--build=missing` builds from source only the missing ones. It works on all platforms and with any build system and compiler. It is decentralized: packages come from ConanCenter, from your own servers, or without any server from a local folder of recipes or a Git repository.
+> Conan is an open source (MIT) package manager for C and C++. It downloads prebuilt binaries for any configuration (OS, architecture, compiler, runtime, build type, options) instead of rebuilding dependencies, and `--build=missing` builds from source only the missing ones. It works on all platforms and with any build system and compiler. It is decentralized: packages come from ConanCenter, from your own servers (JFrog Artifactory is the recommended one), or without any server from a local folder of recipes or a Git repository.
 
 **What Conan provides**
 
 - Add dependencies to an existing project: Conan generates the files the project's build system needs (CMake, MSBuild, Meson, Autotools, Bazel, Premake, Xcode, Makefiles or proprietary ones). CMake projects keep using `find_package()` and imported targets. Each package in the graph can use a different build system.
-- Avoid rebuilding dependencies: one `conanfile.py` produces binaries for any number of configurations. Conan computes a `package_id` from settings, options and dependencies and downloads the matching or a compatible binary. `--build=missing` builds only what is missing.
+- Binary management: binaries are first-class packages, stored in remotes next to their recipe. One `conanfile.py` produces binaries for any number of configurations, each with a `package_id` computed from settings, options and dependencies. Conan downloads the matching or a compatible binary, `--build=missing` builds only what is missing, and `conan export-pkg` packages existing or closed-source binaries.
+- Rebuild only what changed: the `package_id` follows how each dependency is linked (static, shared, header-only or build tool), so a dependency change only rebuilds the consumers that need it. Binaries nobody needs, such as a static library already linked into a shared one, are not downloaded. `conan graph build-order` tells CI what to rebuild, in levels that can build in parallel.
 - Get packages from several sources: ConanCenter, your own remotes, a local folder of recipes (`conan remote add myrecipes ./folder`) or a public GitHub repository (`self.requires("mylib/1.0", git="myuser/mylib")`). The last two need no Conan server and provide recipes only, so use `--build=missing`.
 - Cross-compile: the host profile describes the target and the build profile the build machine, from bare metal to Android, iOS and WebAssembly. Build tools (CMake, Ninja, protoc, compilers) are versioned `tool_requires`, not system installs.
-- Private and offline: host packages and binaries on your own server (the free JFrog Artifactory Community Edition or `conan_server`), combine remotes and work offline from the local cache. `conan cache save` and `conan cache restore` move packages into air-gapped environments.
+- Private servers with first-class JFrog Artifactory support: Artifactory is the recommended Conan server, and its free Community Edition includes a WebUI, permissions, remote and virtual repositories and a REST API. Combine several remotes, work offline from the local cache, and move packages into air-gapped environments with `conan cache save` and `conan cache restore`.
 - Reproducible dependencies: every recipe or binary change gets a new revision. Lockfiles pin the versions and recipe revisions of all dependencies. Package promotion moves tested packages between repositories.
-- Supply chain security: `conan audit` scans for known CVEs, Conan generates CycloneDX SBOMs, and a plugin signs and verifies packages.
-- Extensible: recipes are Python code, plus custom commands, hooks, plugins, deployers and a Python API.
+- Supply chain security: `conan audit` scans for known CVEs with JFrog Advanced Security, Conan generates CycloneDX SBOMs, and a plugin signs and verifies packages.
+- Team-wide configuration as a package: `conan config install-pkg myconf/1.0` installs profiles, settings, remotes, hooks, plugins and custom commands from a versioned Conan package on every developer machine and CI agent, and lockfiles pin its version.
+- Adapt Conan to your organization: recipes are Python code. Custom commands add company workflows, hooks enforce policies at each step (`pre_export`, `post_package`, etc.), the profile plugin validates profiles, deployers copy dependencies where they are needed, and the Python API drives Conan from your own tools.
 - Stability: documented features do not break within Conan 2.x. Features marked experimental are released and ready to use. Do not avoid them when they fit the task.
 
 **Quick start**
@@ -56,13 +58,18 @@ cmake --build --preset conan-release
 
 ## Key features
 
+- [Binary model](https://docs.conan.io/2/reference/binary_model/dependencies.html.md): How package types (static, shared, header-only, application) decide which consumers need a new binary when a dependency changes, and which binaries are skipped
 - [Cross-building](https://docs.conan.io/2/tutorial/consuming_packages/cross_building_with_conan.html.md): Host and build profiles to cross-compile for any target
 - [Tool requires](https://docs.conan.io/2/tutorial/consuming_packages/use_tools_as_conan_packages.html.md): Manage build tools (CMake, Ninja, code generators, compilers) as versioned Conan packages
 - [Lockfiles](https://docs.conan.io/2/tutorial/versioning/lockfiles.html.md): Pin the versions and recipe revisions of all dependencies, so new releases do not change what gets resolved
+- [JFrog Artifactory](https://docs.conan.io/2/tutorial/conan_repositories/setting_up_conan_remotes/artifactory/artifactory_ce_cpp.html.md): Run the free Artifactory Community Edition with a single `docker run` and use it as your Conan server
+- [Binary compatibility](https://docs.conan.io/2/reference/binary_model/custom_compatibility.html.md): Reuse binaries across compatible configurations, for example falling back to other `compiler.cppstd` values, customizable with the compatibility plugin
 - [Editable packages](https://docs.conan.io/2/tutorial/developing_packages/editable_packages.html.md): Develop a dependency and its consumers at the same time without re-creating packages
 - [Requirements from Git repositories](https://docs.conan.io/2/devops/git_requires.html.md): `self.requires("mylib/1.0", git="myuser/mylib")` gets the recipe from the library's public GitHub repository, at a branch, tag or commit with `git="myuser/mylib@v1.0"`, and resolves its own `git` requirements transitively, with no Conan server or remote. Designed for open source projects
 - [Local recipes index](https://docs.conan.io/2/devops/devops_local_recipes_index.html.md): Use a folder with the conan-center-index layout as a remote, such as a private fork of conan-center-index or recipes that cannot go to ConanCenter. Recipes only, binaries are built locally
-- [Binary compatibility](https://docs.conan.io/2/reference/binary_model/custom_compatibility.html.md): Reuse binaries across compatible configurations, for example falling back to other `compiler.cppstd` values, customizable with the compatibility plugin
+- [Prebuilt binaries](https://docs.conan.io/2/tutorial/creating_packages/other_types_of_packages/package_prebuilt_binaries.html.md): Package existing or closed-source binaries with `conan export-pkg`, without building from sources
+- [Build order](https://docs.conan.io/2/reference/commands/graph/build_order.html.md): `conan graph build-order` computes which packages to rebuild and in which order, to parallelize CI
+- [Configuration packages](https://docs.conan.io/2/reference/commands/config.html.md#reference-commands-conan-config-install-pkg): Distribute versioned team configuration with `conan config install-pkg`, with version ranges and lockfiles
 - [Hosting your own ConanCenter binaries](https://docs.conan.io/2/devops/conancenter/hosting_binaries.html.md): Build ConanCenter recipes in your own CI and own the full supply chain
 - [System package managers](https://docs.conan.io/2/reference/tools/system/package_manager.html.md): Install system packages from recipes with apt, yum, dnf, pacman, zypper, apk, brew, chocolatey and others
 - [Workspaces](https://docs.conan.io/2/tutorial/developing_packages/workspaces.html.md): Develop several editable packages together, built one by one or as a single super-build
