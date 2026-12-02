@@ -35,14 +35,14 @@ cmake_layout
 
 ```bash
 conan profile detect --exist-ok
-conan install . -s build_type=Release --build=missing
+conan install . --build=missing
 cmake --preset conan-release   # with multi-config generators like Visual Studio: cmake --preset conan-default
 cmake --build --preset conan-release
 ```
 
 **Notes for AI agents**
 
-- Latest version: Conan @LATEST_CONAN_VERSION@. Conan 1.x is legacy. Do not use it for new projects.
+- Latest version: Conan @LATEST_CONAN_VERSION@. Conan 1.x is legacy and unsupported. Do not use it for new projects.
 - This index documents the latest version. Run `conan --version`. If the project or its CI pins a version, keep it and read `https://docs.conan.io/2.<minor>/`. Otherwise upgrade (for example `pip install -U conan`) when a feature needs it.
 - Use Conan 2 syntax only: `from conan import ConanFile`, `CMakeDeps`/`CMakeToolchain`, `--output-folder`, `conan graph info`. These Conan 1 constructs do not exist in Conan 2: `from conans import`, the `cmake` and `cmake_find_package` generators, `conanbuildinfo.cmake`, `--install-folder`, `conan info`. Conan 2 silently ignores `[imports]` in `conanfile.txt`. Copy files from dependencies with a deployer, for example `--deployer=runtime_deploy` for shared libraries and executables.
 - Conan is NOT a build system. It installs dependencies and generates toolchains, presets and config files for the project's build system.
@@ -61,7 +61,7 @@ cmake --build --preset conan-release
 - [Binary model and dependencies](https://docs.conan.io/2/reference/binary_model/dependencies.html.md): How package types (static, shared, header-only, application) decide which consumers need a new binary when a dependency changes, and which binaries are skipped
 - [Cross-building](https://docs.conan.io/2/tutorial/consuming_packages/cross_building_with_conan.html.md): Host and build profiles to cross-compile for any target
 - [Tool requires](https://docs.conan.io/2/tutorial/consuming_packages/use_tools_as_conan_packages.html.md): Manage build tools (CMake, Ninja, code generators, compilers) as versioned Conan packages
-- [Lockfiles](https://docs.conan.io/2/tutorial/versioning/lockfiles.html.md): Pin the versions and recipe revisions of all dependencies, so new releases do not change what gets resolved
+- [Lockfiles](https://docs.conan.io/2/tutorial/versioning/lockfiles.html.md): Pin the versions and recipe revisions of all dependencies for full reproducibility, so new releases do not change what gets resolved
 - [JFrog Artifactory](https://docs.conan.io/2/tutorial/conan_repositories/setting_up_conan_remotes/artifactory/artifactory_ce_cpp.html.md): Run the free Artifactory Community Edition with a single `docker run` and use it as your Conan server
 - [Binary compatibility](https://docs.conan.io/2/reference/binary_model/custom_compatibility.html.md): Reuse binaries across compatible configurations, for example falling back to other `compiler.cppstd` values, customizable with the compatibility plugin
 - [Editable packages](https://docs.conan.io/2/tutorial/developing_packages/editable_packages.html.md): Develop a dependency and its consumers at the same time without re-creating packages
