@@ -59,7 +59,7 @@
 - [Extensions](https://docs.conan.io/2/reference/extensions.html.md): Custom commands, hooks, plugins, deployers, profile plugins
 - [Environment variables](https://docs.conan.io/2/reference/environment.html.md): Conan environment variables reference
 - [Runners](https://docs.conan.io/2/reference/runners.html.md): Docker and remote build execution runners
-- [Workspace files](https://docs.conan.io/2/reference/workspace_files.html.md): Workspace configuration file reference
+- [Workspace files](https://docs.conan.io/2/reference/workspace.html.md): Workspace configuration file reference
 - [conan_server](https://docs.conan.io/2/reference/conan_server.html.md): Self-hosted Conan package server
 
 ## Migrating to Conan 2
