@@ -83,10 +83,9 @@ for folder in list(conan_versions) + [latest_v2_folder, "en/latest"]:
 
 run(f"cp -R {output_folder}/* {pages_folder}")
 
-# Pages moved in the 2.x docs, relative to /2/. Old URLs are still linked from
-# search engines and remembered by LLMs. GitHub Pages can't send HTTP redirects,
-# so the body and the .html.md stub also name the new URL for clients that
-# don't follow meta refresh.
+# Pages moved in the 2.x docs, relative to /2/. GitHub Pages can't send HTTP
+# redirects, so the body also names the new URL for clients that don't follow
+# meta refresh.
 moved_v2_pages = {
     "devops.html": "devops/devops.html",
     "devops/versioning.html": "devops/versioning/versioning.html",
@@ -119,8 +118,6 @@ for old, new in moved_v2_pages.items():
     os.makedirs(os.path.dirname(old_path), exist_ok=True)
     with open(old_path, "w", encoding="utf-8") as f:
         f.write(redirect_html.format(url=url))
-    with open(f"{old_path}.md", "w", encoding="utf-8") as f:
-        f.write(f"This page has moved to {url}.md\n")
 
 # llms.txt lives in this repo (master branch), not in the release branches.
 # Copy it to the site root and the latest 2.x folder (/2/).
