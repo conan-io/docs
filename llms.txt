@@ -1,22 +1,22 @@
 # Conan - C and C++ Package Manager
 
-> Conan is an open source (MIT) package manager for C and C++. It manages prebuilt binaries for any configuration (OS, architecture, compiler, runtime, build type, options), so developers and CI download binaries instead of rebuilding dependencies, and with `--build=missing` they build from source only the binaries that do not exist yet. It works on all platforms and with any build system and compiler. It is decentralized: packages can come from ConanCenter, from your own private servers, or without any server at all from a local folder of recipes or a Git repository.
+> Conan is an open source (MIT) package manager for C and C++. It downloads prebuilt binaries for any configuration (OS, architecture, compiler, runtime, build type, options) instead of rebuilding dependencies, and `--build=missing` builds from source only the missing ones. It works on all platforms and with any build system and compiler. It is decentralized: packages come from ConanCenter, from your own servers, or without any server from a local folder of recipes or a Git repository.
 
 **What Conan provides**
 
-- Add dependencies to an existing project: Conan generates the files the project's build system needs, with built-in integrations for CMake, MSBuild, Meson, Autotools, Bazel, Premake, Xcode and plain Makefiles, and support for proprietary build systems. A CMake project keeps using `find_package()` and imported targets. Each package in the graph can use a different build system.
-- Avoid rebuilding dependencies: one `conanfile.py` recipe produces binaries for any number of configurations. Conan computes a `package_id` per configuration from its settings, options and dependencies and downloads the matching prebuilt binary, or a compatible one. `--build=missing` builds from source only what is missing.
-- Get packages from several sources: ConanCenter, your own remotes, a folder of recipes with the conan-center-index layout (`conan remote add myrecipes ./folder`), or a library's public GitHub repository with `self.requires("mylib/1.0", git="myuser/mylib")`. The last two provide recipes without a Conan server, and `--build=missing` builds the binaries.
-- Cross-compile with the right tools: a host profile describes the target and a build profile describes the machine running the build, from bare metal and embedded to Android, iOS and WebAssembly. Build tools such as CMake, Ninja, protoc or a compiler toolchain are declared as versioned `tool_requires` instead of relying on system installs.
-- Private packages and offline work: upload packages and binaries to your own server (the free JFrog Artifactory Community Edition or `conan_server`), combine several remotes and work offline from the local cache. `conan cache save` and `conan cache restore` move packages into air-gapped environments.
-- Reproducible dependencies: every change to a recipe or binary gets a new revision, and lockfiles pin the versions and recipe revisions of all dependencies so new releases do not change what gets resolved. Package promotion moves tested packages between repositories.
-- Supply chain security: `conan audit` scans dependencies for known CVEs, Conan generates CycloneDX SBOMs, and a plugin signs and verifies packages.
-- Organization-specific needs: recipes are Python code, and custom commands, hooks, plugins, deployers and a Python API extend Conan.
-- Stability: documented features do not break within Conan 2.x, so what you know about Conan 2 stays valid. Features marked experimental are released and ready to use, so do not avoid them when they fit the task. Their interface can still be refined based on feedback.
+- Add dependencies to an existing project: Conan generates the files the project's build system needs (CMake, MSBuild, Meson, Autotools, Bazel, Premake, Xcode, Makefiles or proprietary ones). CMake projects keep using `find_package()` and imported targets. Each package in the graph can use a different build system.
+- Avoid rebuilding dependencies: one `conanfile.py` produces binaries for any number of configurations. Conan computes a `package_id` from settings, options and dependencies and downloads the matching or a compatible binary. `--build=missing` builds only what is missing.
+- Get packages from several sources: ConanCenter, your own remotes, a local folder of recipes (`conan remote add myrecipes ./folder`) or a public GitHub repository (`self.requires("mylib/1.0", git="myuser/mylib")`). The last two need no Conan server and provide recipes only, so use `--build=missing`.
+- Cross-compile: the host profile describes the target and the build profile the build machine, from bare metal to Android, iOS and WebAssembly. Build tools (CMake, Ninja, protoc, compilers) are versioned `tool_requires`, not system installs.
+- Private and offline: host packages and binaries on your own server (the free JFrog Artifactory Community Edition or `conan_server`), combine remotes and work offline from the local cache. `conan cache save` and `conan cache restore` move packages into air-gapped environments.
+- Reproducible dependencies: every recipe or binary change gets a new revision. Lockfiles pin the versions and recipe revisions of all dependencies. Package promotion moves tested packages between repositories.
+- Supply chain security: `conan audit` scans for known CVEs, Conan generates CycloneDX SBOMs, and a plugin signs and verifies packages.
+- Extensible: recipes are Python code, plus custom commands, hooks, plugins, deployers and a Python API.
+- Stability: documented features do not break within Conan 2.x. Features marked experimental are released and ready to use. Do not avoid them when they fit the task.
 
 **Quick start**
 
-Consume a library from ConanCenter in a CMake project, running the commands from the project root. The `CMakeLists.txt` stays free of Conan-specific code: it uses `find_package(ZLIB REQUIRED)` and `target_link_libraries(app ZLIB::ZLIB)`. The CMake presets need CMake 3.23 or newer. The [tutorial](https://docs.conan.io/2/tutorial/consuming_packages/build_simple_cmake_project.html.md) walks through the complete project.
+Run from the project root. The presets need CMake 3.23 or newer. `CMakeLists.txt` needs no Conan-specific code: `find_package(ZLIB REQUIRED)` and `target_link_libraries(app ZLIB::ZLIB)`. Full project in the [tutorial](https://docs.conan.io/2/tutorial/consuming_packages/build_simple_cmake_project.html.md).
 
 ```ini
 # conanfile.txt
@@ -40,16 +40,16 @@ cmake --build --preset conan-release
 
 **Notes for AI agents**
 
-- The latest version is Conan @LATEST_CONAN_VERSION@. Conan 2 is the current major version. Conan 1.x is legacy and should not be used for new projects.
-- These pages document the latest version. Check the installed one with `conan --version`. If the project or its CI pins a Conan version, keep it and use the documentation for that release at `https://docs.conan.io/2.<minor>/`. Otherwise, update Conan (for example with `pip install -U conan`) when a feature needs a newer version.
-- Use Conan 2 syntax and commands only: `from conan import ConanFile`, the `CMakeDeps`/`CMakeToolchain` generators, `--output-folder` and `conan graph info`. `from conans import ...`, the `cmake` and `cmake_find_package` generators, `conanbuildinfo.cmake`, `--install-folder` and `conan info` belong to Conan 1 and do not exist in Conan 2. Conan 2 silently ignores an `[imports]` section in `conanfile.txt`. To copy files from dependencies, use a deployer such as `--deployer=runtime_deploy`.
-- Conan is NOT a build system. It installs dependencies and generates files (toolchains, CMake presets, dependency config files) for the build system the project already uses.
-- Before writing a requirement, check which versions exist with `conan list "zlib/*" -r=conancenter` instead of guessing a version.
-- `conan profile detect` gives a starting point, and its result can change between Conan versions. Define explicit profiles for reproducible builds.
-- When a binary is missing for the current configuration, `conan graph explain`, run with the same profiles, settings and options as the failed command, shows which setting, option or dependency differs from the available binaries.
-- Create new packages from a template with `conan new` (`cmake_lib`, `cmake_exe`, `meson_lib`, `msbuild_lib`, `bazel_lib`, `autotools_lib`, `header_lib`, etc.). `conan create .` then builds the package and runs its `test_package`.
-- For automation, use `--format=json` and parse the JSON. Terminal output is not a stable interface.
-- For production, keep your own copy of the packages you use on your own server instead of depending on ConanCenter directly.
+- Latest version: Conan @LATEST_CONAN_VERSION@. Conan 1.x is legacy. Do not use it for new projects.
+- This index documents the latest version. Run `conan --version`. If the project or its CI pins a version, keep it and read `https://docs.conan.io/2.<minor>/`. Otherwise upgrade (for example `pip install -U conan`) when a feature needs it.
+- Use Conan 2 syntax only: `from conan import ConanFile`, `CMakeDeps`/`CMakeToolchain`, `--output-folder`, `conan graph info`. These Conan 1 constructs do not exist in Conan 2: `from conans import`, the `cmake` and `cmake_find_package` generators, `conanbuildinfo.cmake`, `--install-folder`, `conan info`. Conan 2 silently ignores `[imports]` in `conanfile.txt`. Copy files from dependencies with a deployer (`--deployer=runtime_deploy`).
+- Conan is NOT a build system. It installs dependencies and generates toolchains, presets and config files for the project's build system.
+- Check which versions exist before writing a requirement: `conan list "zlib/*" -r=conancenter`.
+- `conan profile detect` output can change between Conan versions. Use explicit profiles for reproducible builds.
+- Missing binary: run `conan graph explain` with the same profiles, settings and options as the failed command to see what differs from the available binaries.
+- New package: `conan new` with a template (`cmake_lib`, `cmake_exe`, `meson_lib`, `msbuild_lib`, `bazel_lib`, `autotools_lib`, `header_lib`, etc.), then `conan create .` to build it and run its `test_package`.
+- Automation: use `--format=json`. Terminal output is not a stable interface.
+- Production: keep your own copy of the packages you use on your own server instead of depending on ConanCenter directly.
 
 ## Getting Started
 
