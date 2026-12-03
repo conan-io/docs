@@ -7,14 +7,30 @@ By default, Conan does not model the C library (libc) that Linux binaries are li
 A binary built in a system with a recent glibc can fail to run in a system with an older one,
 even if both use the same compiler and compiler version.
 
-There are two main approaches to deal with this:
+There are several approaches to deal with this:
 
 * Build with a relatively old glibc, so the binaries also work in systems with newer versions.
   This is what ConanCenter does.
+* Model the Linux distribution and its version in the settings, instead of the libc. This approach
+  works well for many users, scales better and is more intuitive, as each distribution version also
+  defines the versions of the other system libraries, not only the glibc one:
+
+  .. code-block:: yaml
+      :caption: **settings_user.yml**
+
+      os:
+        Linux:
+          distro:
+            null:
+            ubuntu:
+              version: ["20.04", "22.04", "24.04"]
+            rhel:
+              version: ["8", "9"]
+
 * Model the libc and its version explicitly in the settings, so binaries built against different
   versions get a different ``package_id``.
 
-This example shows the second approach, extending the settings with a ``settings_user.yml`` file
+This example shows the last approach, extending the settings with a ``settings_user.yml`` file
 and defining the compatibility between libc versions in the ``compatibility.py`` plugin.
 
 .. note::
