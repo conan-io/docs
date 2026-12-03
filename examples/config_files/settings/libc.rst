@@ -176,10 +176,13 @@ Some things to take into account:
 
 * Keep the list of libc versions in ``settings_user.yml`` limited to the ones you actually build with.
   The plugin generates a compatible candidate for every older version in that list, and every
-  candidate not found in the cache is checked in the remotes.
+  candidate not found in the cache is checked in the remotes. Defining the experimental
+  ``core.graph:compatibility_mode=optimized`` conf in the
+  :ref:`global.conf<reference_config_files_global_conf>` checks all the compatible candidates in a
+  single request to each remote.
 * This relies on glibc symbol versioning, and it doesn't cover other system libraries (SONAMEs).
-  Packages linking against system libraries might also need to model something like the Linux distro,
-  as explained in :ref:`adding new sub-settings<reference_config_files_customizing_settings>`.
+  Packages linking against system libraries might be better served by modeling the Linux distribution,
+  as described at the beginning of this example.
 
 .. seealso::
 
