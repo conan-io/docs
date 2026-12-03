@@ -213,7 +213,7 @@ is the same as :command:`conan install`, the configuration can be specified dire
 or using profiles,and querying the graph of a specific recipe is possible by using the ``--requires`` flag as shown above.
 
 
-You can additionally filter the output, both by filtering by fields (``--filter``) and by package (``--filter-package``).
+You can additionally filter the output, both by filtering by fields (``--filter``) and by package (``--package-filter``).
 For example, to get the options of zlib, the following command could be run:
 
 .. code-block:: text
