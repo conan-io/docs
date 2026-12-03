@@ -251,3 +251,4 @@ Try any other custom setting!
 
     - :ref:`reference_config_files_profiles`.
     - :ref:`creating_packages_configure_options_settings`
+    - :ref:`examples_config_files_settings_libc`

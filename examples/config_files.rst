@@ -7,3 +7,4 @@ Configuration files examples
    :maxdepth: 2
 
    config_files/settings/settings_user
+   config_files/settings/libc

@@ -59,4 +59,5 @@ customize it to their needs. Some rules and tips for that customization are expl
 
 .. seealso::
 
-    Read the :ref:`binary model reference<reference_binary_model>` for a full view of the Conan binary model.
+    - Read the :ref:`binary model reference<reference_binary_model>` for a full view of the Conan binary model.
+    - See :ref:`examples_config_files_settings_libc` for an example of a custom compatibility rule for a custom setting.
