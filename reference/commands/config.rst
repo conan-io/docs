@@ -144,7 +144,7 @@ You can force certain files to be copied over by using the ``!`` negation syntax
 conan config install-pkg
 ------------------------
 
-.. include:: ../../common/experimental_warning.inc
+.. include:: ../../common/preview_warning.inc
 
 
 .. autocommand::

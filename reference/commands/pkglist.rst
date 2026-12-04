@@ -3,7 +3,7 @@
 conan pkglist
 =============
 
-.. include:: ../../common/experimental_warning.inc
+.. include:: ../../common/preview_warning.inc
 
 
 Perform different operations over package lists:

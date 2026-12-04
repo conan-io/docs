@@ -29,13 +29,13 @@ These artifacts are automatically extracted when a package is downloaded or inst
 Conan has traditionally used only the built-in ``tgz`` format to compress the artifacts, and allowed the
 ``core.gzip:compresslevel`` to select different compression levels (a tradeoff between speed and compression ratio).
 
-From Conan 2.25 it is possible to (experimentally) select other compression formats that might be more efficient.
+From Conan 2.25 it is possible to select (in preview) other compression formats that might be more efficient.
 
 
 Using ``xz`` or ``zstd`` compression formats
 --------------------------------------------
 
-.. include:: ../common/experimental_warning.inc
+.. include:: ../common/preview_warning.inc
 
 From Conan 2.25 it is possible to choose between ``gz``, ``xz`` and ``zst`` compression formats with the
 configuration: ``core.upload:compression_format``.

@@ -4,7 +4,7 @@
 Software Bills of Materials (SBOM)
 ==================================
 
-.. include:: ../common/experimental_warning.inc
+.. include:: ../common/preview_warning.inc
 
 A Software Bill of Materials (SBOM) is a document that lists all the components, libraries,
 dependencies, and other elements that make up a specific piece of software. Similar to a bill
