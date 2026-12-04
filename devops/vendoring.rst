@@ -3,7 +3,7 @@
 Vendoring dependencies in Conan packages
 ========================================
 
-.. include:: ../common/experimental_warning.inc
+.. include:: ../common/preview_warning.inc
 
 From Conan 2.4 it is possible to create and use Conan packages that completely vendor their dependencies,
 that is, they completely hide and isolate their dependencies from their consumers. This can be useful
@@ -51,6 +51,6 @@ Some important notes:
   propagate over vendoring packages, as they don't even expand their dependencies.
 - If a vendoring package binary is missing and/or the user request to build such a package from sources, Conan
   will fail, raising an error that it is not possible to build it.
-- To allow the expansion of the private dependency the ``tools.graph:vendor=build`` configuration can be activated.
+- To allow the expansion of the private dependency the ``tools.graph:vendor=build`` configuration (preview) can be activated.
   If that is the case, the private dependency graph of the package will be computed and expanded and the package
   will be allowed to build.

@@ -3,10 +3,10 @@
 CMakeConfigDeps
 ===============
 
-.. include:: ../../../common/experimental_warning.inc
+.. include:: ../../../common/preview_warning.inc
 
 
-This generator (available as experimental from Conan 2.25) is designed as a replacement of the current ``CMakeDeps`` generator, with multiple pending fixes and improvements that couldn't easily be done in the current one without breaking.
+This generator (available as experimental from Conan 2.25, and in preview from Conan 2.36) is designed as a replacement of the current ``CMakeDeps`` generator, with multiple pending fixes and improvements that couldn't easily be done in the current one without breaking.
 
 .. note::
     
