@@ -18,6 +18,7 @@ If you plan to use Conan in production in your project, team, or organization, t
    devops_local_recipes_index
    git_requires
    backup_sources/sources_backup
+   download_cache
    metadata
    versioning/versioning
    save_restore
