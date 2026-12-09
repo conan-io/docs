@@ -18,7 +18,7 @@ and return a dictionary with the SBOM data in the CycloneDX 1.4/1.6 JSON format.
 
 
 Both functions share an interface and are very similar; the main difference is the version of CycloneDX that each of
-them supports. The options ``add_build`` and ``add_test`` allow you to include the build and test packages,
+them supports. The options ``add_build`` and ``add_tests`` allow you to include the build and test packages,
 respectively, resolved by the graph.
 
 Remember to enable the option if you wish to add any of them to your SBOM!
