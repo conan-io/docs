@@ -1,6 +1,6 @@
 .. _conan_tools_sbom:
 
-.. include:: ../../common/experimental_warning.inc
+.. include:: ../../common/preview_warning.inc
 
 conan.tools.sbom
 =================

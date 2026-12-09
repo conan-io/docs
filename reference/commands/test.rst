@@ -14,7 +14,7 @@ to define the location of the build artifacts for the ``test_package``. See :ref
 Likewise, the full path to the build artifacts will be defined by the ``self.folders.build_folder_vars`` attribute.
 
 
-- **tools.cmake.cmake_layout:test_folder** (*new since Conan 2.2.0*)(*experimental*) uses its value as the base folder of the ``conanfile.folders.build``
+- **tools.cmake.cmake_layout:test_folder** (*new since Conan 2.2.0*)(*preview*) uses its value as the base folder of the ``conanfile.folders.build``
   for test_package builds. If that value is ``$TMP``, Conan will create and use a temporal folder.
 
 

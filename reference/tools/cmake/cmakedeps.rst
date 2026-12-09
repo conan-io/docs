@@ -5,7 +5,7 @@ CMakeDeps
 
 .. note::
 
-    There is a new experimental ``CMakeConfigDeps`` generator that implements many improvements and
+    There is a new ``CMakeConfigDeps`` (preview) generator that implements many improvements and
     fixes over this ``CMakeDeps`` generator. Fixes, support, new features and maintenance is expected
     mainly in ``CMakeConfigDeps``, so if you have issues with ``CMakeDeps``, give a try to
     ``CMakeConfigDeps`` first.
