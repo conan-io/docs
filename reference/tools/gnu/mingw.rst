@@ -12,12 +12,9 @@ The helper detects a MinGW toolchain from the recipe settings:
 * ``os`` is ``"Windows"``;
 * ``os.subsystem`` is **not** ``"cygwin"`` (Cygwin uses a POSIX layer
   rather than a MinGW runtime);
-* ``compiler`` is ``"gcc"``, **or** it is ``"clang"`` with no
-  ``compiler.runtime`` set. ``clang-cl`` declares ``compiler.runtime``
-  and is therefore not classified as MinGW; see the
-  `Different flavors of Clang on Windows
-  <https://blog.conan.io/2022/10/13/Different-flavors-Clang-compiler-Windows.html>`_
-  blog post for the rationale.
+* ``compiler`` is ``"gcc"`` (matches the canonical ConanCenter check;
+  Windows ``clang`` / MSYS2 Clang environments and ``clang-cl`` return
+  ``False``).
 
 Pass ``build_context=True`` to inspect ``settings_build`` instead of the
 host settings (mirrors :ref:`is_msvc <conan_tools_microsoft_helpers>`).
