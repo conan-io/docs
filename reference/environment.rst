@@ -96,4 +96,6 @@ agents:
     ERROR: Package 'pkg/1.0' not resolved: Unable to find 'pkg/1.0' in remotes.
     Coding agents: the Conan skill covers the Conan 2 workflow and common errors. If you have not loaded it, read https://raw.githubusercontent.com/conan-io/skills/main/skills/conan/SKILL.md
 
-Conan prints this line to stderr, and only when a command fails. Define ``AI_AGENT=0`` to disable it.
+Conan prints this line to stderr, and only when a command fails. Conan also adds ``Agent/<name>`` at the end of the
+``User-Agent`` header of its requests to ConanCenter (``center2.conan.io``) and its audit service
+(``audit.conan.io``). Define ``AI_AGENT=0`` to disable both.
