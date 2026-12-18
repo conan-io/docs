@@ -8,10 +8,14 @@ Copilot, Cursor or Gemini CLI how to use Conan 2. A skill is a folder with a ``S
 when a task needs it. The Conan skill covers the Conan 2 workflow with CMake and other build systems, common errors,
 Conan 1 migration, creating packages and cross-building. It works with Conan 2.5 or later.
 
-To install it, copy the ``skills/conan`` folder of the repository into the skills folder of your agent. Claude Code
-reads ``.claude/skills``, and most other agents read ``.agents/skills``, in the project or in your home folder. You can
-also install it with either of these commands. You only need one of them, and ``gh skill`` needs GitHub CLI 2.90 or
-later.
+To install it, ask your agent:
+
+.. code-block:: text
+
+    Install the Conan skill from https://github.com/conan-io/skills
+
+The agent follows the installation steps in the README of the repository. You can also install it yourself with
+either of these commands. You only need one of them, and ``gh skill`` needs GitHub CLI 2.90 or later.
 
 .. tabs::
 
