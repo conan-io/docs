@@ -61,3 +61,15 @@ customize it to their needs. Some rules and tips for that customization are expl
 
     - Read the :ref:`binary model reference<reference_binary_model>` for a full view of the Conan binary model.
     - See :ref:`examples_config_files_settings_libc` for an example of a custom compatibility rule for a custom setting.
+
+
+ConanCenter binaries built with older compilers
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Set the ``core.graph:compatibility_plugin`` conf to ``conancenter`` to also use the ConanCenter binaries
+built with older ``apple-clang`` and ``msvc`` versions than yours:
+
+.. code-block:: text
+    :caption: global.conf
+
+    core.graph:compatibility_plugin=conancenter
