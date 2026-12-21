@@ -3,6 +3,56 @@ Changelog
 
 This page lists the changes made to Conan in each version, with links to each pull request for more details.
 
+2.36.0 (21-Dec-2026)
+--------------------
+
+- Feature: Add `installed` and `build_installed` keys to `system_requires` to list only the packages known to be installed. `#20565 <https://github.com/conan-io/conan/pull/20565>`_
+- Feature: Add the AI agent running Conan, if any, to the User-Agent of requests to ConanCenter and its audit service. `#20577 <https://github.com/conan-io/conan/pull/20577>`_ . Docs `here <https://github.com/conan-io/docs/pull/4601>`__
+- Feature: Distinguish Claude Code on the web from local Claude Code sessions in the User-Agent of requests. `#20581 <https://github.com/conan-io/conan/pull/20581>`_
+- Feature: Promote several experimental features to preview, like `conan config install-pkg` and `tools.graph:skip_test`. `#20582 <https://github.com/conan-io/conan/pull/20582>`_ . Docs `here <https://github.com/conan-io/docs/pull/4599>`__
+- Feature: Add `-of/--output-folder` to :command:`conan run` to generate files in a given folder instead of a temporary one. `#20597 <https://github.com/conan-io/conan/pull/20597>`_ . Docs `here <https://github.com/conan-io/docs/pull/4605>`__
+- Feature: Detect the default Visual Studio toolset for `clang` in `conan profile detect`, instead of hardcoding `v143`. `#20599 <https://github.com/conan-io/conan/pull/20599>`_
+- Feature: Add `--format=json` to `conan workspace install/build` to output the `build-order` graph used in the workspace. `#20608 <https://github.com/conan-io/conan/pull/20608>`_ . Docs `here <https://github.com/conan-io/docs/pull/4606>`__
+- Feature: Add a link to the Conan skill to errors when Conan detects a coding agent. `#20609 <https://github.com/conan-io/conan/pull/20609>`_ . Docs `here <https://github.com/conan-io/docs/pull/4601>`__
+- Feature: Add `--force-auth` to `conan config install-pkg` and `force_auth` to `conanconfig.yml` for authenticated remotes. `#20623 <https://github.com/conan-io/conan/pull/20623>`_ . Docs `here <https://github.com/conan-io/docs/pull/4604>`__
+- Feature: Add filters to the :command:`conan audit` HTML report to hide packages without vulnerabilities or filter them by name. `#20631 <https://github.com/conan-io/conan/pull/20631>`_
+- Feature: List vulnerable packages first in the :command:`conan audit` HTML report and add a summary header per severity. `#20631 <https://github.com/conan-io/conan/pull/20631>`_
+- Feature: Unify the look of the Conan HTML reports and add light and dark themes. `#20632 <https://github.com/conan-io/conan/pull/20632>`_
+- Feature: Say how to fix common errors like version conflicts, `test()` in cross-builds and remote connection failures. `#20646 <https://github.com/conan-io/conan/pull/20646>`_
+- Feature: Add `core.graph:compatibility_plugin=conancenter` to use ConanCenter binaries of older `apple-clang`/`msvc`. `#20655 <https://github.com/conan-io/conan/pull/20655>`_ . Docs `here <https://github.com/conan-io/docs/pull/4603>`__
+- Feature: Add GCC 17 and 17.1 to the `gcc` compiler versions of the default `settings.yml`. `#20660 <https://github.com/conan-io/conan/pull/20660>`_
+- Feature: Support version 27.3 of macOS, iOS, watchOS, tvOS and visionOS. `#20661 <https://github.com/conan-io/conan/pull/20661>`_
+- Fix: Discard the local clone of a `git=` requirement without a `conanfile.py`, so the next :command:`conan install` clones again. `#20571 <https://github.com/conan-io/conan/pull/20571>`_
+- Fix: Avoid leaving stray files in the filesystem when `conan profile detect` runs its detection commands. `#20578 <https://github.com/conan-io/conan/pull/20578>`_
+- Fix: Remove the wrong `Required by` text and the double period from the error of an unresolved root requirement. `#20583 <https://github.com/conan-io/conan/pull/20583>`_
+- Fix: Correct the IntelCC version detection and add driver mode detection in `conan profile detect`. `#20584 <https://github.com/conan-io/conan/pull/20584>`_
+- Fix: Run ``finalize()`` inside the finalize folder, not in the user cwd. `#20593 <https://github.com/conan-io/conan/pull/20593>`_
+- Fix: Retry `finalize()` on the next install if it failed or was interrupted. `#20595 <https://github.com/conan-io/conan/pull/20595>`_
+- Fix: Remove the cache DB entry of a dirty package binary too, so the next install does not fail. `#20596 <https://github.com/conan-io/conan/pull/20596>`_
+- Fix: Build again when the ``build_id()`` build folder was removed. `#20598 <https://github.com/conan-io/conan/pull/20598>`_
+- Fix: Report dirty cache cleanups as yellow info, not warnings, so they do not fail with `core:warnings_as_errors`. `#20601 <https://github.com/conan-io/conan/pull/20601>`_
+- Fix: Use the workspace root `conan.lock` in `conan workspace super-install/complete/create`, as `install/build` do. `#20606 <https://github.com/conan-io/conan/pull/20606>`_
+- Fix: Accept `compiler.cppstd=20` and `compiler.cppstd=gnu20` when the compiler is `qcc`. `#20621 <https://github.com/conan-io/conan/pull/20621>`_
+- Fix: Make `conan lock add` reject empty or malformed recipe revisions instead of writing them to the lockfile. `#20659 <https://github.com/conan-io/conan/pull/20659>`_
+- Bugfix: Fail with an error instead of looping forever when a confirmation prompt reads from a closed or empty stdin. `#20572 <https://github.com/conan-io/conan/pull/20572>`_
+- Bugfix: Avoid leaking the standalone (PyInstaller) Conan bundled DLLs to the processes run on Windows. `#20610 <https://github.com/conan-io/conan/pull/20610>`_
+- Bugfix: Compute `root_profile_name` correctly when included profiles are nested several levels deep. `#20613 <https://github.com/conan-io/conan/pull/20613>`_
+- Bugfix: Keep the important conf marker (`name!=value`) when composing more than two profiles or conf layers. `#20617 <https://github.com/conan-io/conan/pull/20617>`_
+- Bugfix: Fix `EnvVars` methods failing or altering a previous environment variable value that contains curly braces. `#20620 <https://github.com/conan-io/conan/pull/20620>`_
+- Bugfix: Honor ``tools.gnu:disable_flags=cstd`` in the Meson toolchain ``c_std``. `#20621 <https://github.com/conan-io/conan/pull/20621>`_
+- Bugfix: Fix changes to a copied or composed `Environment` modifying the original one, like a dependency's `buildenv_info`. `#20624 <https://github.com/conan-io/conan/pull/20624>`_
+- Bugfix: Fix `[buildenv]` profile values containing `+=`, `=+` or `=!` being parsed with the wrong operator. `#20624 <https://github.com/conan-io/conan/pull/20624>`_
+- Bugfix: Raise the usual "option doesn't exist" error instead of `AttributeError` when setting a non-existing option. `#20629 <https://github.com/conan-io/conan/pull/20629>`_
+- Bugfix: Make `CMakeDeps` and `CMakeConfigDeps` output reproducible with variable prefixes or file name variants. `#20634 <https://github.com/conan-io/conan/pull/20634>`_
+- Bugfix: Fix `CMakeConfigDeps` splitting include directories and `cpp_info.sources` that contain spaces. `#20638 <https://github.com/conan-io/conan/pull/20638>`_
+- Bugfix: Fix `CMakeConfigDeps` keeping only the last configuration of executable targets in multi-config generators. `#20639 <https://github.com/conan-io/conan/pull/20639>`_
+- Bugfix: Fix `CMakeConfigDeps` failing to find a `tool_requires` whose transitive dependencies are in the build context. `#20640 <https://github.com/conan-io/conan/pull/20640>`_
+- Bugfix: Link the `libs` of a `CMakeConfigDeps` component before its requirements and system libs. `#20642 <https://github.com/conan-io/conan/pull/20642>`_
+- Bugfix: Fix `CMakeConfigDeps` mixing up the `cpp_info` of a package that is both a `requires` and a `tool_requires`. `#20643 <https://github.com/conan-io/conan/pull/20643>`_
+- Bugfix: Name the `CMakeConfigDeps` config files in lowercase when `cmake_file_name_variants` is set, for case-sensitive systems. `#20647 <https://github.com/conan-io/conan/pull/20647>`_
+- Bugfix: Check the components requested in `find_package()` in `CMakeConfigDeps` when the file name casing differs. `#20647 <https://github.com/conan-io/conan/pull/20647>`_
+- Bugfix: Fix `ExactVersion` in `CMakeDeps` and `CMakeConfigDeps` rejecting versions with a tweak like `1.2.3.4`. `#20651 <https://github.com/conan-io/conan/pull/20651>`_
+
 2.35.0 (30-Nov-2026)
 --------------------
 
