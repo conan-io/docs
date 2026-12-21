@@ -184,6 +184,11 @@ conan workspace install
 The command ``conan workspace install`` performs the equivalent of ``conan install <package-path>`` for every ``package``
 defined within the workspace in the correct order.
 
+.. versionadded:: 2.36
+    The ``--format=json`` argument.
+
+With ``--format=json``, the command outputs the ``build-order`` graph that has been used to install the workspace packages.
+
 
 conan workspace build
 ---------------------
@@ -194,6 +199,11 @@ conan workspace build
 
 The command ``conan workspace build`` performs the equivalent of ``conan build <package-path>`` for every ``package``
 defined within the workspace in the correct order.
+
+.. versionadded:: 2.36
+    The ``--format=json`` argument.
+
+With ``--format=json``, the command outputs the ``build-order`` graph that has been used to build the workspace packages.
 
 
 conan workspace create
