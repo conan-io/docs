@@ -64,6 +64,11 @@ These would be the things to check:
 By default, Conan doesn't build packages from sources. There are several possibilities to
 overcome this error:
 
+- If you use the ConanCenter binaries with a newer ``apple-clang`` or ``msvc`` version than the ones
+  ConanCenter builds with, you can set the ``core.graph:compatibility_plugin=conancenter`` conf to also
+  use its binaries built with older versions of those compilers. Read
+  :ref:`reference_extensions_binary_compatibility_conancenter` for more information.
+
 - You can try to build the package for your settings from sources, indicating some build
   policy as argument, like :command:`--build zlib*` or :command:`--build missing`. If the
   package recipe and the source code work for your settings you will have your binaries
