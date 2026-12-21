@@ -186,16 +186,13 @@ In the same way that ``conan remote add`` can define ``--insecure`` to disable t
     $ conan config install-pkg myconf/version --url=<url/conan/remote/repo> --insecure
 
 
-If the repository does not allow anonymous access, and returns a 404 error to unauthenticated requests, it is possible to force
+If the repository does not allow anonymous access, and returns a 404 error to unauthenticated requests, it is possible (from Conan 2.36) to force
 the authentication with ``--force-auth`` (it requires the ``--url`` argument). This has the same meaning as the ``--force-auth``
 argument of ``conan remote add``:
 
 .. code:: bash
 
     $ conan config install-pkg myconf/version --url=<url/conan/remote/repo> --force-auth
-
-.. versionadded:: 2.36
-    The ``--force-auth`` argument.
 
 
 When specifying the ``--url`` argument, a Conan remote named ``config_install_url`` is created on the fly.
@@ -299,7 +296,7 @@ with the same behavior as the command line argument ``--insecure``:
           verify_ssl: false
 
 
-The ``urls`` can also define ``force_auth: true``, with the same behavior as the command line argument ``--force-auth``,
+The ``urls`` can also define ``force_auth: true`` (from Conan 2.36), with the same behavior as the command line argument ``--force-auth``,
 for repositories that do not allow anonymous access:
 
 .. code-block:: yaml
@@ -310,9 +307,6 @@ for repositories that do not allow anonymous access:
     urls:
         - url: https://some.server.com
           force_auth: true
-
-.. versionadded:: 2.36
-    The ``force_auth`` field in ``urls``.
 
 
 .. important::
