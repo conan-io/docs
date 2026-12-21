@@ -9,6 +9,7 @@ latest_v1_branch = "master"
 
 conan_versions = {
     # the first of the dictionary must be always the latest version
+    "2.36": "release/2.36",
     "2.35": "release/2.35",
     "2.34": "release/2.34",
     "2.33": "release/2.33",
