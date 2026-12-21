@@ -30,4 +30,5 @@ Xcode.
    integrations/ros
    integrations/python
    integrations/github
+   integrations/coding_agents
    integrations/community

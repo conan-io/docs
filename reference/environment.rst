@@ -77,3 +77,25 @@ The environment variable ``CONAN_LOG_LEVEL`` can define the Conan command line v
 command line argument, with the same values (``error``, ``verbose``, etc.). It also has priority over the value of the command line arg if both are present.
 This can be useful to temporarily change the log level in CI pipelines, in automation, etc., without needing to modify the 
 command line arguments.
+
+
+.. _reference_environment_variables_coding_agents:
+
+Coding agents
+-------------
+
+Conan detects that a coding agent runs it from the ``AI_AGENT`` environment variable, or from the variables that some
+coding agents define. In that case, the errors of failed commands include a line that links to the
+:ref:`Conan skill<integrations_coding_agents>`, which describes the Conan 2 workflow and common errors for coding
+agents:
+
+.. code-block:: text
+
+    $ conan install --requires=pkg/1.0
+    ...
+    ERROR: Package 'pkg/1.0' not resolved: Unable to find 'pkg/1.0' in remotes.
+    Coding agents: the Conan skill covers the Conan 2 workflow and common errors. If you have not loaded it, read https://raw.githubusercontent.com/conan-io/skills/main/skills/conan/SKILL.md
+
+Conan prints this line to stderr, and only when a command fails. Conan also adds ``Agent/<name>`` at the end of the
+``User-Agent`` header of its requests to ConanCenter (``center2.conan.io``) and its audit service
+(``audit.conan.io``). Define ``AI_AGENT=0`` to disable both.
