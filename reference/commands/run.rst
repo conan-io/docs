@@ -57,15 +57,14 @@ Generating files in a specific folder
 
 .. include:: ../../common/experimental_warning.inc
 
-.. versionadded:: 2.36
-    The ``-of/--output-folder`` argument.
 
 By default, ``conan run`` generates the files of the install (generators, environment scripts, etc.) in a temporary
 folder that is removed when the command finishes. If the command being executed needs to interact with the generated
-files, the ``-of/--output-folder`` argument can be used to generate them in the given folder instead, like ``conan install`` does.
+files, the ``-of/--output-folder`` argument (added in Conan 2.36) can be used to generate them in the given folder instead, like ``conan install`` does.
 
-For example, ``CMakeToolchain`` adds an ``include()`` of the generated files to the project's ``CMakeUserPresets.json``.
-If the files were generated in a temporary folder, that reference would be invalid after the command ends. Generating them
+For example, to execute commands related to the current project build, like ``cmake`` commands that would use the generated
+``CMakeToolchain`` or CMake presets file, it is desirable to run those commands in the current project folder, not in a temporary one.
+If the files were generated in a temporary folder, some of the references in the generated files would be invalid after the command ends. Generating them
 in the current folder avoids the problem:
 
 .. code-block:: bash
