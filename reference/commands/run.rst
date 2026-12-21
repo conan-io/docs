@@ -50,3 +50,24 @@ Starting in Conan 2.32, ``conan run`` can be invoked without a ``conanfile`` and
 .. code-block:: bash
 
     $ conan run "cmake --version" -pr:h=myprofile
+
+
+Generating files in a specific folder
+-------------------------------------
+
+.. include:: ../../common/experimental_warning.inc
+
+.. versionadded:: 2.36
+    The ``-of/--output-folder`` argument.
+
+By default, ``conan run`` generates the files of the install (generators, environment scripts, etc.) in a temporary
+folder that is removed when the command finishes. If the command being executed needs to interact with the generated
+files, the ``-of/--output-folder`` argument can be used to generate them in the given folder instead, like ``conan install`` does.
+
+For example, ``CMakeToolchain`` adds an ``include()`` of the generated files to the project's ``CMakeUserPresets.json``.
+If the files were generated in a temporary folder, that reference would be invalid after the command ends. Generating them
+in the current folder avoids the problem:
+
+.. code-block:: bash
+
+    $ conan run "cmake --preset conan-release" -of=.
