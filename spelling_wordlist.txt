@@ -34,6 +34,7 @@ Bincrafters
 bindirs
 bintray
 Bintray
+bitbake
 Bitbucket
 bjam
 blog
@@ -210,11 +211,14 @@ Manjaro
 md
 MDd
 memsharded
+meta
 metadata
 mingw
 MinGW
 misdetection
 mkdir
+Mosquitto
+MQTT
 msbuild
 msvc
 MSYS
@@ -234,6 +238,7 @@ NMake
 offline
 Ok
 OpenCV
+openembedded
 OpenSSL
 openssl
 openSUSE
@@ -281,6 +286,7 @@ pypoco
 pythonpath
 Qbs
 qbs
+QEMU
 qmake
 QMake
 Raspbian
@@ -418,6 +424,7 @@ xcode
 XCRun
 XXX
 yml
+Yocto
 youcompleteme
 Zlib
 zlib
