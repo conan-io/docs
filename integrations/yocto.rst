@@ -59,6 +59,7 @@ bitbake recipe.
 the Yocto build.
 
 .. code-block:: text
+    :caption: Bitbake recipe of your app
 
     inherit cmake conan
 
