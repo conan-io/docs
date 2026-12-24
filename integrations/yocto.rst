@@ -38,6 +38,7 @@ learning Yocto.
 **Solution:** the image builder adds Conan to the Yocto SDK. You build with the usual Conan and CMake commands, outside bitbake.
 
 .. code-block:: text
+    :caption: *local.conf* of the image builder
 
     IMAGE_CLASSES += "conan-sdk"
 
