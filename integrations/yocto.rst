@@ -47,6 +47,10 @@ learning Yocto.
 
     $ conan install . -pr:h "$CONAN_YOCTO_HOST_PROFILE" -pr:b "$CONAN_YOCTO_BUILD_PROFILE" --build=missing
 
+The environment script of the SDK sets these profiles: the host profile describes the device, and the build profile describes
+your machine, where :ref:`tool requirements<consuming_packages_tool_requires>` run. See
+:ref:`consuming_packages_cross_building_with_conan`.
+
 See the `guide <https://github.com/conan-io/meta-conan/blob/main/docs/sdk.md>`__ and the
 `example <https://github.com/conan-io/meta-conan/tree/main/examples/sdk>`__.
 
