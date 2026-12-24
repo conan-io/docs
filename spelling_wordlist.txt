@@ -217,8 +217,6 @@ mingw
 MinGW
 misdetection
 mkdir
-Mosquitto
-MQTT
 msbuild
 msvc
 MSYS
@@ -286,7 +284,6 @@ pypoco
 pythonpath
 Qbs
 qbs
-QEMU
 qmake
 QMake
 Raspbian
