@@ -77,6 +77,7 @@ each of its dependencies.
 **Solution:** set its reference in a single bitbake recipe without sources. The package and all its Conan dependencies are installed.
 
 .. code-block:: text
+    :caption: Bitbake recipe without sources
 
     CONAN_PKG = "mosquitto/2.0.18"
 
