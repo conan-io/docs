@@ -43,6 +43,7 @@ learning Yocto.
     IMAGE_CLASSES += "conan-sdk"
 
 .. code-block:: bash
+    :caption: After sourcing the environment script of the SDK
 
     $ conan install . -pr:h "$CONAN_YOCTO_HOST_PROFILE" -pr:b "$CONAN_YOCTO_BUILD_PROFILE" --build=missing
 
