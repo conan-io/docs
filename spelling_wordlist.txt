@@ -34,6 +34,7 @@ Bincrafters
 bindirs
 bintray
 Bintray
+bitbake
 Bitbucket
 bjam
 blog
@@ -210,6 +211,7 @@ Manjaro
 md
 MDd
 memsharded
+meta
 metadata
 mingw
 MinGW
@@ -234,6 +236,7 @@ NMake
 offline
 Ok
 OpenCV
+openembedded
 OpenSSL
 openssl
 openSUSE
@@ -418,6 +421,7 @@ xcode
 XCRun
 XXX
 yml
+Yocto
 youcompleteme
 Zlib
 zlib
