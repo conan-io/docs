@@ -59,11 +59,9 @@ See the `guide <https://github.com/conan-io/meta-conan/blob/main/docs/sdk.md>`__
 Build your app as part of the image
 -----------------------------------
 
-**Problem:** your app must be built by bitbake: offline, reusing Yocto libraries such as zlib, with license checks like any other
-bitbake recipe.
-
-**Solution:** inherit ``conan`` in the bitbake recipe of your app. Conan provides the dependencies declared in your conanfile within
-the Yocto build.
+Inherit ``conan`` in the bitbake recipe of your app when bitbake has to build it: offline, reusing Yocto libraries such as zlib,
+and with license checks like any other bitbake recipe. Conan provides the dependencies declared in your conanfile within the Yocto
+build:
 
 .. code-block:: text
     :caption: Bitbake recipe of your app
@@ -77,10 +75,9 @@ See the `guide <https://github.com/conan-io/meta-conan/blob/main/docs/recipe.md>
 Install a published Conan package into the image
 ------------------------------------------------
 
-**Problem:** a package is already in a Conan remote and you want it in the image, without writing a bitbake recipe for it and for
-each of its dependencies.
-
-**Solution:** set its reference in a single bitbake recipe without sources. The package and all its Conan dependencies are installed.
+When a package is already in a Conan remote, you don't need to write a bitbake recipe for it and for each of its dependencies.
+Set its reference in a single bitbake recipe without sources, and the package and all its Conan dependencies are installed into
+the image:
 
 .. code-block:: text
     :caption: Bitbake recipe without sources
@@ -96,10 +93,8 @@ See the `guide <https://github.com/conan-io/meta-conan/blob/main/docs/image.md>`
 Build a package with the SDK and install it into the image
 ----------------------------------------------------------
 
-**Problem:** you want to build a package with the SDK, outside bitbake, and install it into the image.
-
-**Solution:** build the package with the SDK, upload it to a Conan remote and install it into the image with a bitbake recipe that
-sets ``CONAN_PKG``.
+To install into the image a package that you build outside bitbake, build it with the SDK, upload it to a Conan remote and set
+``CONAN_PKG`` to its reference in a bitbake recipe.
 
 See the `guide <https://github.com/conan-io/meta-conan/blob/main/docs/sdk-to-image.md>`__.
 
