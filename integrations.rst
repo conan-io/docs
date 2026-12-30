@@ -26,6 +26,7 @@ Xcode.
    integrations/premake
    integrations/cps
    integrations/android
+   integrations/yocto
    integrations/jfrog
    integrations/ros
    integrations/python
