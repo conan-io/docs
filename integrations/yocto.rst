@@ -3,8 +3,11 @@
 |yocto_logo| Yocto
 ==================
 
-The `meta-conan <https://github.com/conan-io/meta-conan>`_ layer brings Conan to the `Yocto Project <https://www.yoctoproject.org/>`_.
-It offers three ways to use Conan. Find your problem and follow the guide of the layer:
+The `Yocto Project <https://www.yoctoproject.org/>`_ builds custom Linux images for embedded devices. With the
+`meta-conan <https://github.com/conan-io/meta-conan>`_ layer, the apps in those images can use Conan packages. The layer includes the
+Conan client and generates the Conan profiles for your device from the configuration of the image.
+
+There are three ways to use it:
 
 - `Cross-compile your app on your own machine`_, with the Yocto SDK and outside bitbake.
 - `Build your app as part of the image`_, in a bitbake recipe that gets the dependencies from Conan.
