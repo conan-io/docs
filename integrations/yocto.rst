@@ -35,10 +35,8 @@ The layer needs `openembedded-core <https://git.openembedded.org/openembedded-co
 Cross-compile your app on your own machine
 ------------------------------------------
 
-**Problem:** your app declares its dependencies in a conanfile and you want to cross-compile it for the device, without
-learning Yocto.
-
-**Solution:** the image builder adds Conan to the Yocto SDK. You build with the usual Conan and CMake commands, outside bitbake.
+Use the Yocto SDK to cross-compile your app for the device with the usual Conan and CMake commands, without running bitbake.
+Whoever builds the image has to add Conan to the SDK first:
 
 .. code-block:: text
     :caption: *local.conf* of the image builder
